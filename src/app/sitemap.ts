@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { articles, blogPath } from "@/data/blog";
 import { servicePath, services } from "@/data/catalog";
-import { site } from "@/components/Page";
+import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const published = articles.filter((post) => post.published);

@@ -13,7 +13,7 @@ export function Logo() {
   );
 }
 
-export const email = process.env.CONTACT_EMAIL || "hello@clipprovo.com";
+export const email = process.env.CONTACT_EMAIL || "hello@cliprovo.com";
 export const social = [
   ["Instagram", process.env.INSTAGRAM_URL],
   ["YouTube", process.env.YOUTUBE_URL],

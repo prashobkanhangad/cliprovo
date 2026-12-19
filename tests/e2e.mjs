@@ -68,16 +68,19 @@ try {
   const request = page.request;
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const paths = Array.from(
-    sitemap.matchAll(/<loc>https:\/\/clipprovo\.com(.*?)<\/loc>/g),
+    sitemap.matchAll(/<loc>https:\/\/www\.cliprovo\.com(.*?)<\/loc>/g),
     (m) => m[1],
   );
   expect(paths.length).toBeGreaterThanOrEqual(18);
   expect(paths).not.toContain("/admin/");
+  expect(sitemap).not.toContain("clipprovo.com");
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Sitemap: https://www.cliprovo.com/sitemap.xml");
   const titles = new Set();
   for (const path of paths) {
     const html = await (await request.get(path)).text();
     expect(
-      html.includes(`rel="canonical" href="https://clipprovo.com${path}"`),
+      html.includes(`rel="canonical" href="https://www.cliprovo.com${path}"`),
       path,
     ).toBeTruthy();
     expect(html.match(/<h1[\s>]/g), path).toHaveLength(1);

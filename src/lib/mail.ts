@@ -1,5 +1,6 @@
 import "server-only";
 import { Resend } from "resend";
+import { site } from "./site";
 import { database } from "./db";
 import { fields, labels, type Lead, type MailState } from "./enquiries";
 
@@ -24,14 +25,14 @@ export async function notify(lead: Lead) {
                 lead.createdAt.toISOString(),
                 ...fields.map((k) => `${labels[k]}: ${lead[k] || "—"}`),
                 ...Object.entries(lead.utm).map(([k, v]) => `${k}: ${v}`),
-                "https://clipprovo.com/admin/",
+                `${site}/admin/`,
               ].join("\n"),
             }
           : {
               to: lead.email,
               replyTo: ADMIN_EMAIL,
               subject: `cliprovo received your brief · ${lead._id}`,
-              text: `Thank you for contacting cliprovo.\n\nYour enquiry reference is ${lead._id}. We’ll review your project requirements and follow up by email. You can reply here with any further details.\n\ncliprovo\nhttps://clipprovo.com/`,
+              text: `Thank you for contacting cliprovo.\n\nYour enquiry reference is ${lead._id}. We’ll review your project requirements and follow up by email. You can reply here with any further details.\n\ncliprovo\n${site}/`,
             };
       const result = await resend.emails.send(
         { from: RESEND_FROM, ...message },

@@ -3,9 +3,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ChevronRight } from "lucide-react";
 import { projects } from "@/data/catalog";
+import { site } from "@/lib/site";
 import { Enquire } from "./Sections";
 
-export const site = "https://clipprovo.com";
+export { site };
 export function meta(
   path: string,
   title: string,

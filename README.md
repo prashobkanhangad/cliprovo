@@ -16,7 +16,7 @@ Use Node.js 22.13+ or 24 LTS. Run `npm ci`, copy `.env.example` to `.env.local`,
 
 - `src/data/catalog.ts`: service labels, portfolio and reel. Store H.264 video at `public/media/<id>.mp4` and WebP thumbnails at `public/media/<image>.webp`. Keep IDs stable or update sample references in `src/data/services.ts`. The initial motion studies are illustrative, not client work. See `public/media/credits.txt`. Replace them with approved, rights-cleared footage and add captions for spoken work. Set `published` to the verified ISO upload date only for genuine work; this removes the sample label and enables VideoObject markup.
 - `src/data/blog.ts`: replace the visible sample drafts and verify bylines. Add a real ISO `published` date after editorial approval. Drafts are accessible to visitors but excluded from the sitemap and marked noindex. The listing is indexable when at least one article is published.
-- Confirm company details, retention practices and legal text with the business before launch. Set up `https://clipprovo.com/` as the canonical host, redirect aliases, and submit `/sitemap.xml` to search engines. Canonical configuration is in `src/components/Page.tsx`. Deploy with `npm run build` and `npm start` or an equivalent Next.js host supporting `after()`.
+- Confirm company details, retention practices and legal text with the business before launch. Set up `https://www.cliprovo.com/` as the canonical host, redirect aliases, and submit `/sitemap.xml` to search engines. Canonical configuration is in `src/components/Page.tsx`. Deploy with `npm run build` and `npm start` or an equivalent Next.js host supporting `after()`.
 
 ## Verify
 
