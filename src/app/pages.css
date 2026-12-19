@@ -1,0 +1,106 @@
+.crumbs,
+.crumbs a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.crumbs {
+  padding-top: 34px;
+  font-size: 13px;
+  color: #b7b4cb;
+  flex-wrap: wrap;
+}
+.crumbs span {
+  color: #e2e0ed;
+}
+.intro,
+.contact,
+.reading {
+  padding-block: clamp(52px, 6vw, 100px);
+}
+.intro > div {
+  min-width: 0;
+  max-width: 900px;
+}
+.intro p {
+  margin: 24px 0 30px;
+  max-width: 680px;
+  font-size: clamp(16px, 1.4vw, 19px);
+}
+.page-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  aspect-ratio: 1.25;
+}
+.reading {
+  max-width: 760px;
+}
+.reading p {
+  font-size: 17px;
+  line-height: 1.85;
+  margin-top: 20px;
+}
+.reading h1 {
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
+}
+.reading h2 {
+  font-size: 1.7rem;
+  margin-top: 40px;
+}
+.enquiry {
+  padding: clamp(20px, 3vw, 40px);
+}
+label {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  min-width: 0;
+}
+input,
+textarea,
+select {
+  background: #090a13;
+  border: 1px solid #ffffff2b;
+  border-radius: 10px;
+  padding: 12px;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  margin-top: 8px;
+  color: white;
+  font-size: 16px;
+  font-weight: 400;
+  min-height: 48px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #9394a9;
+}
+textarea {
+  resize: vertical;
+}
+input[type="date"] {
+  appearance: none;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #986fff;
+  outline-offset: 0;
+}
+@media (max-width: 760px) {
+  .intro .page-image {
+    aspect-ratio: 1.65;
+    width: 100%;
+  }
+  .intro h1,
+  .contact h1 {
+    font-size: clamp(2.3rem, 8vw, 3.2rem);
+  }
+  .crumbs {
+    font-size: 12px;
+  }
+}
